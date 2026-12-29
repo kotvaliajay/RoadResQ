@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      sans-serif;
+  }
+}
+
+/* Crisp tabular numerals for ETAs, distances, and currency */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle fallback grid behind map tiles if offline or loading */
+.leaflet-container {
+  background: #e8edf2 !important;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.16) 1px, transparent 1px) !important;
+  background-size: 36px 36px !important;
+  font-family: inherit !important;
+  z-index: 1;
+}
+
+/* Refined street tile tone so custom amber/cobalt pins pop crisply */
+.resq-osm-tiles {
+  filter: saturate(0.82) contrast(0.97) brightness(1.02);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.22) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+}
+
+/* Custom pulsing animations for map pins & radar */
+@keyframes resq-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.85;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes resq-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.resq-marker-root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resq-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  animation: resq-pulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.resq-route-animated {
+  stroke-dasharray: 8 8;
+  animation: resq-dash 1.2s linear infinite;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Searching radar dots */
+@keyframes radar-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.resq-radar-sweep {
+  animation: radar-spin 2.4s linear infinite;
+}
